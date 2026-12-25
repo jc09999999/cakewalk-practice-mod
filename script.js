@@ -261,7 +261,7 @@ function toggleLights(on) {
 
     updateOffice();
 
-    // Keep existing characters working
+    // Keep existing  working
     updateBuildermanVisibility();
     updateChillDinoVisibility();
     updateJohnDoeVisibility();
@@ -1387,7 +1387,7 @@ function spawnShedletsky() {
     shedCamera = Math.random() < 0.5 ? 3 : 6;
 
     shedletskyImage.src =
-        `characters/shedletsky/cam${shedCamera}.png`;
+        `/shedletsky/cam${shedCamera}.png`;
 
     // Apply correct crop
 
@@ -1670,7 +1670,7 @@ function spawnFelipe() {
     // Load appropriate image
 
     felipeImage.src =
-        `characters/felipe/cam${felipeCamera}.png`;
+        `/felipe/cam${felipeCamera}.png`;
 
     // Apply camera crop
 
@@ -1809,7 +1809,7 @@ function felipeKillPlayer() {
     felipeDead = true;
     felipeActive = false;
 
-    // Stop all three characters
+    // Stop all three 
 
     stopFelipe();
     stopZombie();
@@ -2324,7 +2324,7 @@ function startDrakobloxxer() {
     drakoRemaining = 3.5;
 
     drakoRefresh.src =
-        "characters/drakobloxxer/not_ready.png";
+        "/drakobloxxer/not_ready.png";
 
     drakoRefresh.style.display = "none";
 drakoTimer.style.display = "none";
@@ -2393,12 +2393,12 @@ drakoTimer.style.display =
     if (drakoRemaining <= 0) {
 
         drakoRefresh.src =
-            "characters/drakobloxxer/ready.png";
+            "/drakobloxxer/ready.png";
 
     } else {
 
         drakoRefresh.src =
-            "characters/drakobloxxer/not_ready.png";
+            "/drakobloxxer/not_ready.png";
     }
 }
 
@@ -2433,7 +2433,7 @@ function refreshDrakobloxxer() {
     drakoRemaining = drakoTimeLimit;
 
     drakoRefresh.src =
-        "characters/drakobloxxer/not_ready.png";
+        "/drakobloxxer/not_ready.png";
 
     drakoRefreshSound.currentTime = 0;
 
@@ -2489,7 +2489,7 @@ function drakobloxxerKillPlayer() {
 
     stopDrakobloxxer();
 
-    // Stop other characters
+    // Stop other 
 
     stopZombie();
     stopShedletsky();
@@ -2651,7 +2651,7 @@ function spawnLaughability() {
     // Choose correct screenshot
 
     laughBalloon.src =
-        `characters/laughability/${laughSide}.png`;
+        `/laughability/${laughSide}.png`;
 
     // Apply correct crop
 
@@ -2773,7 +2773,7 @@ function laughabilityKillPlayer() {
 
     stopLaughability();
 
-    // Stop other characters
+    // Stop other 
 
     stopZombie();
     stopShedletsky();
@@ -3015,7 +3015,7 @@ function phantomKillPlayer() {
 
     stopPhantom();
 
-    // Stop other characters
+    // Stop other 
 
     stopZombie();
     stopShedletsky();
@@ -3472,7 +3472,7 @@ function scambotKillPlayer() {
 
     stopScambot();
 
-    // Stop other characters
+    // Stop other 
 
     stopZombie();
     stopShedletsky();
@@ -3723,7 +3723,7 @@ function moveDespacitoToCam7(nextDelay) {
     despacitoState = "cam7";
 
     despacitoImage.src =
-        "characters/despacito/cam7.png";
+        "/despacito/cam7.png";
 
     // Apply CAM 7 crop
 
@@ -3762,7 +3762,7 @@ function moveDespacitoToCam8() {
     despacitoState = "cam8";
 
     despacitoImage.src =
-        "characters/despacito/cam8.png";
+        "/despacito/cam8.png";
 
     // Apply CAM 8 crop
 
@@ -3903,7 +3903,7 @@ function despacitoKillPlayer() {
 
     stopDespacito();
 
-    // Stop other characters
+    // Stop other 
 
     stopZombie();
     stopShedletsky();
@@ -4124,7 +4124,7 @@ function moveBuildermanToCam4(nextDelay) {
     buildermanState = "cam4";
 
     buildermanImage.src =
-        "characters/builderman/cam4.png";
+        "/builderman/cam4.png";
 
     buildermanImage.classList.remove(
         "cam4",
@@ -4162,7 +4162,7 @@ function moveBuildermanToCam5() {
     buildermanState = "cam5";
 
     buildermanImage.src =
-        "characters/builderman/cam5.png";
+        "/builderman/cam5.png";
 
     buildermanImage.classList.remove(
         "cam4",
@@ -4226,7 +4226,7 @@ function checkBuildermanLasers() {
     buildermanState = "window";
 
     buildermanImage.src =
-        "characters/builderman/window.png";
+        "/builderman/window.png";
 
     buildermanImage.classList.remove(
         "cam4",
@@ -4334,7 +4334,7 @@ function buildermanKillPlayer() {
 
     stopBuilderman();
 
-    // Stop all existing characters
+    // Stop all existing 
 
     stopZombie();
     stopShedletsky();
@@ -4634,7 +4634,7 @@ function phantomYouKillPlayer() {
 
     stopPhantomYou();
 
-    // Stop other characters
+    // Stop other 
 
     stopZombie();
     stopShedletsky();
@@ -4874,7 +4874,7 @@ function spawnAcornHair() {
 
     const img = document.createElement("img");
 
-    img.src = "characters/acornhair/acorn.PNG";
+    img.src = "/acornhair/acorn.PNG";
     img.draggable = false;
 
     acorn.appendChild(img);
@@ -4987,7 +4987,7 @@ function acornHairKillPlayer() {
 
     stopAcornHair();
 
-    // Stop other characters
+    // Stop other 
 
     stopZombie();
     stopShedletsky();
@@ -5242,7 +5242,7 @@ function goldenRobloxKillPlayer() {
 
     stopGoldenRoblox();
 
-    // Stop all existing characters
+    // Stop all existing 
 
     stopZombie();
     stopShedletsky();
@@ -5522,7 +5522,7 @@ function chillDinoKillPlayer() {
 
     stopChillDino();
 
-    // Stop all existing characters
+    // Stop all existing 
 
     stopZombie();
     stopShedletsky();
@@ -5806,7 +5806,7 @@ function johnDoeKillPlayer() {
 
     stopJohnDoe();
 
-    // Stop other characters
+    // Stop other 
 
     stopZombie();
     stopShedletsky();
