@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cakewalk Practice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SHIFT COMPLETE SCREEN -->
+<div id="shiftCompleteScreen">
+
+    <h1>SHIFT COMPLETE</h1>
+
+    <h2>8 AM</h2>
+
+    <p>You survived.</p>
+
+</div>
+
+<!-- ZOMBIE DEATH SCREEN -->
+<div id="zombieDeathScreen">
+
+    <h1>YOU DIED</h1>
+
+    <h2>TO ZOMBIE</h2>
+
+    <p>Shift Failed</p>
+
+    <button class="retryButton" type="button">RETRY</button>
+
+</div>
+
+<!-- SHEDLETSKY DEATH SCREEN -->
+<div id="shedletskyDeathScreen">
+
+    <h1>YOU DIED</h1>
+
+    <h2>TO SHEDLETSKY</h2>
+
+    <p>Shift Failed</p>
+
+    <button class="retryButton" type="button">RETRY</button>
+
+</div>
+
+<!-- FELIPE DEATH SCREEN -->
+
+<div id="felipeDeathScreen">
+
+    <h1>YOU DIED</h1>
+
+    <h2>TO FELIPE</h2>
+
+    <p>Shift Failed</p>
+
+    <button class="retryButton" type="button">RETRY</button>
+
+</div>
+
+<!-- PIZZA GUY DEATH SCREEN -->
+
+<div id="pizzaDeathScreen">
+
+    <h1>YOU DIED</h1>
+
+    <h2>TO PIZZA GUY</h2>
+
+    <p>Shift Failed</p>
+
+    <button class="retryButton" type="button">RETRY</button>
+
+</div>
+
+<!-- DRAKOBLOXXER DEATH SCREEN -->
+
+<div id="drakoDeathScreen">
+
+    <h1>YOU DIED</h1>
+
+    <h2>TO DRAKOBLOXXER</h2>
+
+    <p>Shift Failed</p>
+
+    <button class="retryButton" type="button">RETRY</button>
+
+</div>
+
+<!-- LAUGHABILITY DEATH SCREEN -->
+
+<div id="laughDeathScreen">
+
+    <h1>YOU DIED</h1>
+
+    <h2>TO LAUGHABILITY</h2>
+
+    <p>Shift Failed</p>
+
+    <button class="retryButton" type="button">RETRY</button>
+
+</div>
+
+<!-- PHANTOM DEATH SCREEN -->
+
+<div id="phantomDeathScreen">
+
+    <h1>YOU DIED</h1>
+
+    <h2>TO PHANTOMS</h2>
+
+    <p>Shift Failed</p>
+
+    <button class="retryButton" type="button">RETRY</button>
+
+</div>
+
+<!-- SCAMBOT DEATH SCREEN -->
+
+<div id="scambotDeathScreen">
+
+    <h1>YOU DIED</h1>
+
+    <h2>TO SCAMBOT</h2>
+
+    <p>Shift Failed</p>
+
+    <button class="retryButton" type="button">
+        RETRY
+    </button>
+
+</div>
+
+<!-- DESPACITO DEATH SCREEN -->
+
+<div id="despacitoDeathScreen">
+
+    <h1>YOU DIED</h1>
+
+    <h2>TO DESPACITO</h2>
+
+    <p>Shift Failed</p>
+
+    <button class="retryButton" type="button">
+        RETRY
+    </button>
+
+</div>
+
+<!-- BUILDERMAN DEATH SCREEN -->
+
+<div id="buildermanDeathScreen">
+
+    <h1>YOU DIED</h1>
+
+    <h2>TO BUILDERMAN</h2>
+
+    <p>Shift Failed</p>
+
+    <button class="retryButton" type="button">
+        RETRY
+    </button>
+
+</div>
+
+<div id="phantomYouDeathScreen">
+    <h1>YOU DIED</h1>
+    <h2>TO PHANTOM YOU</h2>
+    <p>Shift Failed</p>
+    <button class="retryButton" type="button">RETRY</button>
+</div>
+
+<!-- ACORN HAIR DEATH SCREEN -->
+
+<div id="acornDeathScreen">
+    <h1>YOU DIED</h1>
+    <h2>TO ACORN HAIR</h2>
+    <p>Shift Failed</p>
+
+    <button class="retryButton" type="button">
+        RETRY
+    </button>
+</div>
+
+<!-- GOLDEN ROBLOX DEATH SCREEN -->
+
+<div id="goldenRobloxDeathScreen">
+    <h1>YOU DIED</h1>
+    <h2>TO GOLDEN ROBLOX</h2>
+    <p>Shift Failed</p>
+
+    <button class="retryButton" type="button">
+        RETRY
+    </button>
+</div>
+
+<!-- CHILL DINO DEATH SCREEN -->
+
+<div id="chillDinoDeathScreen">
+
+    <h1>YOU DIED</h1>
+    <h2>TO CHILL DINO</h2>
+    <p>Shift Failed</p>
+
+    <button class="retryButton" type="button">
+        RETRY
+    </button>
+
+</div>
+
+<!-- JOHN DOE DEATH SCREEN -->
+
+<div id="johnDoeDeathScreen">
+
+    <h1>YOU DIED</h1>
+    <h2>TO JOHN DOE</h2>
+    <p>Shift Failed</p>
+
+    <button class="retryButton" type="button">
+        RETRY
+    </button>
+
+</div>
+
+<!-- MAIN MENU -->
+<div id="mainMenu">
+    <h1>CAKEWALK</h1>
+    <h2>8AM PRACTICE</h2>
+
+    <button id="playButton">PLAY</button>
+</div>
+
+<div id="game">
+
+    <!-- ACORN HAIR -->
+<div id="acornContainer"></div>
+
+<audio
+    id="acornHitSound"
+    src="characters/acornhair/hit.mp3">
+</audio>
+
+<audio
+    id="acornDeathSound"
+    src="characters/acornhair/scare.mp3">
+</audio>
+    
+    <!-- PHANTOM YOU -->
+
+<div id="phantomYouOverlay">
+    <img
+        id="phantomYouImage"
+        src="characters/phantomyou/phantomyou.png"
+        alt=""
+        draggable="false"
+    >
+</div>
+
+<audio
+    id="phantomYouDeathSound"
+    src="characters/phantomyou/phantomyouscare.mp3"
+></audio>
+
+    <!-- Main game image -->
+    <img id="gameImage" src="office.png" draggable="false">
+
+    <!-- POWER UI -->
+<div id="powerUI">
+
+    <!-- Cover original screenshot UI -->
+    <div id="oldUIBlock"></div>
+
+    <!-- New usage meter -->
+    <div id="usageContainer">
+        <span id="usageLabel">USAGE:</span>
+
+        <div id="usageMeter">
+            <div id="usageFill"></div>
+        </div>
+    </div>
+
+    <!-- Practice mode title -->
+    <div id="practiceTitle">
+        Cakewalk 8am Practice
+    </div>
+
+    <!-- Power percentage -->
+    <div id="powerText">
+        Power: 100%
+    </div>
+
+</div>
+
+    <!-- Future character layer -->
+    <div id="characterLayer"></div>
+
+    <!-- JOHN DOE -->
+
+<img
+    id="johnDoeImage"
+    src="characters/johndoe/doe.png"
+    alt="John Doe"
+    draggable="false"
+>
+
+<audio
+    id="johnDoeDeathSound"
+    src="characters/johndoe/johnscare.mp3"
+></audio>
+
+    <!-- CHILL DINO -->
+
+<img
+    id="chillDinoImage"
+    src="characters/chill/dino.png"
+    alt="Chill Dino"
+    draggable="false"
+>
+
+<audio
+    id="chillDinoDeathSound"
+    src="characters/chill/scare.mp3"
+></audio>
+
+    <!-- GOLDEN ROBLOX -->
+
+<img
+    id="goldenRobloxImage"
+    src="characters/goldenroblox/him.png"
+    alt="Golden Roblox"
+    draggable="false"
+>
+
+<audio
+    id="goldenRobloxDeathSound"
+    src="characters/goldenroblox/scare.mp3"
+></audio>
+
+    <!-- BUILDERMAN -->
+
+<img
+    id="buildermanImage"
+    src="characters/builderman/cam4.png"
+    alt="Builderman"
+    draggable="false"
+>
+
+<audio
+    id="buildermanDeathSound"
+    src="characters/builderman/buildermanscare.mp3"
+></audio>
+
+    <!-- DESPACITO -->
+
+<img
+    id="despacitoImage"
+    src="characters/despacito/cam7.png"
+    alt="Despacito"
+    draggable="false"
+>
+
+<audio
+    id="despacitoDeathSound"
+    src="characters/despacito/despacitoscare.mp3"
+></audio>
+
+    <!-- SCAMBOT -->
+
+<img
+    id="scambotImage"
+    src="characters/scambot/scambot.png"
+    alt="Scambot"
+    draggable="false"
+>
+
+<button id="scambotPayButton" type="button">
+    Pay 5 Tix
+</button>
+
+<!-- TIX SYSTEM -->
+
+<div id="tixCounter">
+    🎟️ <span id="tixAmount">25</span>
+</div>
+
+<div id="cameraTicket" title="Collect Tix">
+    TIX
+</div>
+
+<!-- SCAMBOT SOUNDS -->
+
+<audio
+    id="scambotPaidSound"
+    src="characters/scambot/paid.mp3">
+</audio>
+
+<audio
+    id="scambotDeathSound"
+    src="characters/scambot/dead.mp3">
+</audio>
+
+    <!-- PHANTOMS -->
+
+<img
+    id="phantomImage"
+    src="characters/phantoms/phantom.PNG"
+    alt="Phantom"
+    draggable="false"
+>
+
+<audio
+    id="phantomDeathSound"
+    src="characters/phantoms/phantomdeath.mp3">
+</audio>
+
+    <!-- LAUGHABILITY BALLOON -->
+
+<img
+    id="laughBalloon"
+    src="characters/laughability/left.png"
+    alt="Laughability Balloon"
+    draggable="false"
+>
+
+<!-- LAUGHABILITY SOUNDS -->
+
+<audio
+    id="laughPopSound"
+    src="characters/laughability/pop.mp3">
+</audio>
+
+<audio
+    id="laughDeathSound"
+    src="characters/laughability/laughdeath.mp3">
+</audio>
+
+    <!-- DRAKOBLOXXER REFRESH BUTTON -->
+
+<img
+    id="drakoRefresh"
+    src="characters/drakobloxxer/not_ready.png"
+    alt="Drakobloxxer Refresh"
+    draggable="false"
+>
+<!-- DRAKOBLOXXER TIMER -->
+<div id="drakoTimer">3.5</div>
+
+<!-- DRAKOBLOXXER SOUNDS -->
+
+<audio
+    id="drakoRefreshSound"
+    src="characters/drakobloxxer/drakobloxxer_dealt.wav">
+</audio>
+
+<audio
+    id="drakoDeathSound"
+    src="characters/drakobloxxer/drakobloxxer_death_sound.wav">
+</audio>
+
+    <!-- PIZZA GUY -->
+
+<img
+    id="pizzaGuyImage"
+    src="characters/pizzaguy/cam1.png"
+    alt="Pizza Guy"
+    draggable="false"
+>
+
+<!-- SPEECH BUBBLE -->
+
+<div id="pizzaSpeechBubble">
+    <span id="pizzaRequestedColour">BLUE</span>
+</div>
+
+<!-- TAKE ORDER PANEL -->
+
+<div id="pizzaOrderPanel">
+
+    <h2>Take Order:</h2>
+
+    <div id="pizzaOrderGrid">
+
+        <button type="button" class="pizzaOrderButton yellow" data-colour="yellow" aria-label="Yellow order"></button>
+
+        <button type="button" class="pizzaOrderButton blue" data-colour="blue" aria-label="Blue order"></button>
+
+        <button type="button" class="pizzaOrderButton green" data-colour="green" aria-label="Green order"></button>
+
+        <button type="button" class="pizzaOrderButton red" data-colour="red" aria-label="Red order"></button>
+
+    </div>
+
+</div>
+
+<!-- SOUNDS -->
+
+<audio
+    id="pizzaOrderSound"
+    src="characters/pizzaguy/order.mp3">
+</audio>
+
+<audio
+    id="pizzaDeathSound"
+    src="characters/pizzaguy/pizzaguydeath.mp3">
+</audio>
+
+
+    <!-- FELIPE -->
+
+<img
+    id="felipeImage"
+    src="characters/felipe/cam3.png"
+    alt="Felipe"
+    draggable="false"
+>
+
+<!-- Felipe warning head -->
+
+<img
+    id="felipeHead"
+    src="characters/felipe/felipehead.png"
+    alt=""
+    draggable="false"
+>
+
+<audio
+    id="felipeHitSound"
+    src="characters/felipe/felipehit.mp3">
+</audio>
+
+<audio
+    id="felipeDeathSound"
+    src="characters/felipe/felipedie.mp3">
+</audio>
+
+    <!-- SHEDLETSKY -->
+<img
+    id="shedletskyImage"
+    src="characters/shedletsky/cam3.png"
+    alt="Shedletsky"
+    draggable="false"
+>
+
+<audio
+    id="shedletskyHitSound"
+    src="characters/shedletsky/hit.mp3">
+</audio>
+
+<audio
+    id="shedletskyDeathSound"
+    src="characters/shedletsky/sheddeath.mp3">
+</audio>
+
+    <!-- ZOMBIE -->
+<img
+    id="zombieImage"
+    src="characters/zombie/zombie.png"
+    alt="Zombie"
+    draggable="false"
+>
+
+<audio
+    id="zombieHitSound"
+    src="characters/zombie/zombie_hit.mp3">
+</audio>
+
+<audio
+    id="zombieDeathSound"
+    src="characters/zombie/zombiedeath.mp3">
+</audio>
+
+    <!-- Laser overlays -->
+    <img id="laserOverlay" draggable="false">
+    <img id="laserButtonOverlay" draggable="false">
+
+    <!-- Existing controls -->
+    <div id="cameraButtons"></div>
+    <button id="cameraToggle" aria-label="Toggle cameras"></button>
+
+</div>
+
+
+
+<audio id="nightMusic" src="8ammusic.mp3" loop preload="auto"></audio>
+<!-- ENDGAME SOUND EFFECTS -->
+<audio id="heartSound" src="heart.mp3" preload="auto"></audio>
+<audio id="connectionSound" src="connection.mp3" preload="auto"></audio>
+<audio id="completeSound" src="complete.ogg" preload="auto"></audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>

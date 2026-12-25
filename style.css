@@ -1,0 +1,2192 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: black;
+    overflow: hidden;
+}
+
+#game {
+    position: absolute;
+    width: min(100vw, 177.48vh);
+    height: min(100vh, 56.34vw);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+    background: black;
+}
+
+/* Main screenshot */
+
+#gameImage {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Characters will eventually appear here */
+
+#characterLayer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Laser visuals */
+
+#laserOverlay,
+#laserButtonOverlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    object-fit: fill;
+    pointer-events: none;
+    user-select: none;
+    display: none;
+}
+
+/* Beams go in front of characters */
+
+#laserOverlay {
+    z-index: 3;
+}
+
+/* Laser button appearance */
+
+#laserButtonOverlay {
+    z-index: 4;
+}
+
+/* Camera controls */
+
+#cameraButtons {
+    display: none;
+    pointer-events: none;
+}
+
+#cameraToggle {
+    position: absolute;
+    left: 29.8%;
+    top: 89.4%;
+    width: 40%;
+    height: 7%;
+    background: transparent;
+    border: none;
+    pointer-events: none;
+}
+
+/* =====================================
+   CAKEWALK POWER UI
+===================================== */
+
+#powerUI {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    font-family: "Courier New", monospace;
+}
+
+/* Cover original screenshot UI */
+
+#oldUIBlock {
+    position: absolute;
+    left: 3.5%;
+    top: 10.2%;
+    width: 29%;
+    height: 23%;
+    background: #080808;
+}
+
+/* Usage container */
+
+#usageContainer {
+    position: absolute;
+    left: 3.5%;
+    top: 10.7%;
+    width: 28.3%;
+    height: 5.4%;
+
+    display: flex;
+    align-items: center;
+
+    background: rgba(40, 40, 40, 0.85);
+}
+
+/* USAGE text */
+
+#usageLabel {
+    color: #e00000;
+    font-size: clamp(10px, 2.5vw, 36px);
+    font-weight: bold;
+
+    text-shadow:
+        2px 2px black,
+        -1px -1px black;
+
+    width: 42%;
+    text-align: center;
+}
+
+/* Usage meter */
+
+#usageMeter {
+    flex: 1;
+    height: 100%;
+    background: #222;
+    overflow: hidden;
+}
+
+/* Green bar */
+
+#usageFill {
+    height: 100%;
+    width: 14.2857%;
+    background: #00e000;
+    transition: width 0.12s linear;
+}
+
+/* Practice title */
+
+#practiceTitle {
+    position: absolute;
+    left: 3.6%;
+    top: 18.5%;
+
+    color: #cccccc;
+    font-size: clamp(12px, 2.7vw, 43px);
+
+    text-shadow: 2px 2px 3px black;
+    white-space: nowrap;
+}
+
+/* Power percentage */
+
+#powerText {
+    position: absolute;
+    left: 3.6%;
+    top: 26.4%;
+
+    color: #cccccc;
+    font-size: clamp(12px, 2.7vw, 43px);
+
+    text-shadow: 2px 2px 3px black;
+    white-space: nowrap;
+}
+
+@keyframes shockFlash {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.shock-effect {
+    position: absolute;
+    inset: 0;
+    background: white;
+    pointer-events: none;
+    z-index: 30;
+    animation: shockFlash 0.6s ease-out forwards;
+}
+
+/* MAIN MENU */
+
+#mainMenu {
+    position: fixed;
+    inset: 0;
+    background: #080808;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#mainMenu h1 {
+    color: white;
+    font-size: clamp(40px, 7vw, 100px);
+    letter-spacing: 8px;
+    text-shadow: 0 0 15px #555;
+}
+
+#mainMenu h2 {
+    color: #cc0000;
+    font-size: clamp(20px, 3vw, 45px);
+    letter-spacing: 5px;
+    margin-bottom: 60px;
+}
+
+#playButton {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+
+    padding: 15px 70px;
+    font-family: inherit;
+    font-size: 30px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#playButton:hover {
+    background: white;
+    color: black;
+    transform: scale(1.05);
+}
+
+/* =====================================
+   SHIFT COMPLETE SCREEN
+===================================== */
+
+#shiftCompleteScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #050505;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 200;
+
+    font-family: "Courier New", monospace;
+    text-align: center;
+}
+
+/* Main title */
+
+#shiftCompleteScreen h1 {
+    color: white;
+
+    font-size: clamp(30px, 6vw, 90px);
+
+    letter-spacing: 6px;
+
+    text-shadow: 0 0 20px #ffffff55;
+
+    margin-bottom: 20px;
+}
+
+/* 8 AM */
+
+#shiftCompleteScreen h2 {
+    color: #00ff66;
+
+    font-size: clamp(35px, 7vw, 100px);
+
+    text-shadow: 0 0 25px #00ff66;
+
+    margin-bottom: 25px;
+}
+
+/* Completion message */
+
+#shiftCompleteScreen p {
+    color: #aaaaaa;
+
+    font-size: clamp(14px, 2vw, 28px);
+
+    letter-spacing: 3px;
+}
+
+/* =====================================
+   ZOMBIE CHARACTER
+===================================== */
+
+#zombieImage {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    display: none;
+
+    z-index: 12;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    /*
+    Crop around Zombie in the screenshot.
+    Coordinates are approximate.
+    */
+
+    clip-path: polygon(
+        23.5% 39%,
+        29.5% 39%,
+        30.2% 46%,
+        36.5% 44%,
+        37.7% 59%,
+        34% 60.5%,
+        35.2% 74%,
+        27% 76%,
+        23% 59%,
+        21% 63%,
+        15.5% 64%,
+        13.5% 57%,
+        17.5% 49%,
+        24% 47%
+    );
+}
+
+/* =====================================
+   ZOMBIE DEATH SCREEN
+===================================== */
+
+#zombieDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: #080000;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#zombieDeathScreen h1 {
+    color: #ff0000;
+
+    font-size: clamp(40px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#zombieDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(25px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#zombieDeathScreen p {
+    color: #888;
+
+    font-size: 24px;
+}
+
+/* =====================================
+   SHEDLETSKY CHARACTER
+===================================== */
+
+#shedletskyImage {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    display: none;
+
+    z-index: 12;
+
+    cursor: pointer;
+
+    user-select: none;
+}
+
+/* CAM 3 CROPPING */
+
+#shedletskyImage.cam3 {
+    clip-path: polygon(
+        0% 13%,
+        7% 16%,
+        15% 21%,
+        21% 31%,
+        22% 45%,
+        27% 52%,
+        36% 45%,
+        44% 50%,
+        45% 81%,
+        37% 93%,
+        30% 100%,
+        0% 100%
+    );
+}
+
+/* CAM 6 CROPPING */
+
+#shedletskyImage.cam6 {
+    clip-path: polygon(
+        38% 33%,
+        41% 33%,
+        42% 38%,
+        46% 39%,
+        47% 51%,
+        44% 53%,
+        44% 61%,
+        38% 63%,
+        36% 54%,
+        33% 55%,
+        32% 43%,
+        37% 41%
+    );
+}
+
+/* =====================================
+   SHEDLETSKY DEATH SCREEN
+===================================== */
+
+#shedletskyDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #080000;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#shedletskyDeathScreen h1 {
+    color: red;
+
+    font-size: clamp(40px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#shedletskyDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(25px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#shedletskyDeathScreen p {
+    color: #888;
+
+    font-size: 24px;
+}
+
+/* =====================================
+   CHARACTER 3: FELIPE
+===================================== */
+
+#felipeImage {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    display: none;
+
+    z-index: 13;
+
+    cursor: pointer;
+
+    user-select: none;
+}
+
+/* =====================================
+   FELIPE CAM 2 CROP
+===================================== */
+
+#felipeImage.cam2 {
+    clip-path: polygon(
+        18% 32%,
+        21% 27%,
+        27% 23%,
+        34% 22%,
+        40% 25%,
+        44% 31%,
+        47% 43%,
+        47% 57%,
+        45% 70%,
+        40% 82%,
+        35% 90%,
+        29% 91%,
+        23% 85%,
+        20% 76%,
+        18% 64%,
+        18% 48%
+
+        
+    );
+}
+
+/* =====================================
+   FELIPE CAM 7 CROP
+===================================== */
+
+#felipeImage.cam7 {
+    clip-path: polygon(
+        6% 54%,
+        9% 47%,
+        15% 41%,
+        22% 38%,
+        29% 37%,
+        35% 40%,
+        39% 45%,
+        41% 53%,
+        41% 62%,
+        42% 70%,
+        40% 73%,
+        41% 82%,
+        40% 100%,
+        6% 100%,
+        5% 88%,
+        5% 75%
+    );
+}
+
+/* =====================================
+   FELIPE WARNING HEAD
+===================================== */
+
+#felipeHead {
+    position: absolute;
+
+    left: 15%;
+    top: 5%;
+
+    width: 70%;
+    height: 90%;
+
+    object-fit: contain;
+
+    opacity: 0.4;
+
+    display: none;
+
+    z-index: 18;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* =====================================
+   FELIPE DEATH SCREEN
+===================================== */
+
+#felipeDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #080000;
+
+    display: none;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#felipeDeathScreen h1 {
+    color: red;
+
+    font-size: clamp(40px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#felipeDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(25px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#felipeDeathScreen p {
+    color: #888;
+    font-size: 24px;
+}
+
+/* =====================================
+   CHARACTER 4: PIZZA GUY
+===================================== */
+
+#pizzaGuyImage {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    display: none;
+
+    z-index: 12;
+
+    pointer-events: none;
+    user-select: none;
+
+    /*
+    Approximate crop of Pizza Guy
+    from the CAM 1 screenshot.
+    */
+
+    clip-path: polygon(
+        45% 21%,
+        48% 20%,
+        53% 20%,
+        56% 23%,
+        56% 35%,
+        54% 37%,
+        46% 37%,
+        45% 34%
+    );
+}
+
+/* =====================================
+   SPEECH BUBBLE
+===================================== */
+
+#pizzaSpeechBubble {
+    position: absolute;
+
+    left: 48%;
+    top: 9%;
+
+    width: 15%;
+    height: 12%;
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    border: 3px solid white;
+    border-radius: 50%;
+
+    color: white;
+
+    font-family: "Courier New", monospace;
+    font-size: clamp(10px, 1.7vw, 28px);
+    font-weight: bold;
+
+    z-index: 14;
+
+    pointer-events: none;
+}
+
+/* Speech bubble tail */
+
+#pizzaSpeechBubble::after {
+    content: "";
+
+    position: absolute;
+
+    top: 95%;
+    left: 30%;
+
+    border-left: 14px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 22px solid white;
+}
+
+/* =====================================
+   TAKE ORDER PANEL
+===================================== */
+
+#pizzaOrderPanel {
+    position: absolute;
+
+    left: 3.5%;
+    top: 42%;
+
+    width: 25%;
+    height: 36%;
+
+    display: none;
+
+    flex-direction: column;
+
+    background: rgba(10, 10, 10, 0.8);
+
+    border: 2px solid #aaa;
+    border-radius: 12px;
+
+    padding: 1%;
+
+    z-index: 14;
+
+    font-family: "Courier New", monospace;
+}
+
+#pizzaOrderPanel h2 {
+    color: white;
+
+    font-size: clamp(12px, 2.5vw, 44px);
+
+    text-align: center;
+
+    margin-bottom: 3%;
+}
+
+/* Four colour buttons */
+
+#pizzaOrderGrid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+
+    gap: 4%;
+
+    flex: 1;
+
+    min-height: 0;
+}
+
+.pizzaOrderButton {
+    border: 2px solid rgba(255, 255, 255, 0.6);
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: filter 0.1s;
+}
+
+.pizzaOrderButton:hover {
+    filter: brightness(1.4);
+}
+
+.pizzaOrderButton:active {
+    filter: brightness(0.7);
+}
+
+/* Order colours */
+
+.pizzaOrderButton.yellow {
+    background: #c7b000;
+}
+
+.pizzaOrderButton.blue {
+    background: #1238c7;
+}
+
+.pizzaOrderButton.green {
+    background: #008c20;
+}
+
+.pizzaOrderButton.red {
+    background: #a00000;
+}
+
+/* =====================================
+   PIZZA GUY DEATH SCREEN
+===================================== */
+
+#pizzaDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #080000;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#pizzaDeathScreen h1 {
+    color: red;
+
+    font-size: clamp(40px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#pizzaDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(25px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#pizzaDeathScreen p {
+    color: #888;
+
+    font-size: 24px;
+}
+
+/* =====================================
+   DRAKOBLOXXER
+===================================== */
+
+#drakoRefresh {
+    position: absolute;
+
+    right: 3.5%;
+    bottom: 5.2%;
+
+    width: 5%;
+    height: auto;
+
+    display: none;
+
+    z-index: 25;
+
+    cursor: pointer;
+
+    user-select: none;
+}
+
+#drakoRefresh:hover {
+    filter: brightness(1.2);
+}
+
+/* =====================================
+   DRAKOBLOXXER DEATH SCREEN
+===================================== */
+
+#drakoDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #080000;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#drakoDeathScreen h1 {
+    color: red;
+
+    font-size: clamp(35px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#drakoDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(23px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#drakoDeathScreen p {
+    color: #888;
+    font-size: 24px;
+}
+
+/* DRAKOBLOXXER TIMER */
+
+#drakoTimer {
+    position: absolute;
+    right: 3.5%;
+    bottom: 13%;
+
+    color: white;
+    font-family: "Courier New", monospace;
+    font-size: clamp(14px, 2vw, 32px);
+    font-weight: bold;
+
+    text-shadow: 2px 2px 4px black;
+
+    z-index: 25;
+
+    display: none;
+    pointer-events: none;
+}
+
+/* =====================================
+   CHARACTER 6: LAUGHABILITY
+===================================== */
+
+#laughBalloon {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    display: none;
+
+    z-index: 26;
+
+    cursor: pointer;
+
+    user-select: none;
+}
+
+/* =====================================
+   LEFT BALLOON CROP
+===================================== */
+
+#laughBalloon.left {
+    clip-path: polygon(
+        33% 34%,
+        36% 34%,
+        39% 37%,
+        40% 42%,
+        39% 47%,
+        36% 51%,
+        36% 53%,
+        35% 57%,
+        32% 63%,
+        29% 70%,
+        28% 70%,
+        31% 63%,
+        34% 57%,
+        35% 52%,
+        32% 48%,
+        31% 43%,
+        32% 38%
+    );
+}
+
+/* =====================================
+   RIGHT BALLOON CROP
+===================================== */
+
+#laughBalloon.right {
+    clip-path: polygon(
+        68% 30%,
+        72% 31%,
+        75% 35%,
+        75% 42%,
+        73% 48%,
+        70% 51%,
+        70% 53%,
+        72% 61%,
+        76% 67%,
+        79% 74%,
+        80% 75%,
+        77% 69%,
+        73% 63%,
+        70% 57%,
+        69% 52%,
+        66% 48%,
+        65% 41%,
+        66% 35%
+    );
+}
+
+/* =====================================
+   LAUGHABILITY DEATH SCREEN
+===================================== */
+
+#laughDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #080000;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#laughDeathScreen h1 {
+    color: red;
+
+    font-size: clamp(40px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#laughDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(25px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#laughDeathScreen p {
+    color: #888;
+    font-size: 24px;
+}
+
+/* =====================================
+   CHARACTER 7: PHANTOMS
+===================================== */
+
+#phantomImage {
+    position: absolute;
+
+    left: 5%;
+    top: 2%;
+
+    width: 90%;
+    height: 95%;
+
+    object-fit: contain;
+
+    display: none;
+
+    z-index: 14;
+
+    opacity: 0.7; 
+
+    pointer-events: none;
+    user-select: none;
+
+    animation: phantomMovement 0.15s linear infinite alternate;
+}
+
+/* Rapid left-right movement */
+
+@keyframes phantomMovement {
+    0% {
+        transform: translate(-120px, -40px) rotate(-8deg);
+    }
+
+    25% {
+        transform: translate(100px, 50px) rotate(6deg);
+    }
+
+    50% {
+        transform: translate(-90px, 30px) rotate(-5deg);
+    }
+
+    75% {
+        transform: translate(130px, -50px) rotate(9deg);
+    }
+
+    100% {
+        transform: translate(-120px, -40px) rotate(-8deg);
+    }
+}
+
+/* =====================================
+   PHANTOM DEATH SCREEN
+===================================== */
+
+#phantomDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #050000;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#phantomDeathScreen h1 {
+    color: red;
+
+    font-size: clamp(40px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#phantomDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(25px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#phantomDeathScreen p {
+    color: #888;
+    font-size: 24px;
+}
+
+/* RETRY BUTTON */
+
+.retryButton {
+    margin-top: 35px;
+    padding: 15px 65px;
+
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+
+    font-family: "Courier New", monospace;
+    font-size: 28px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.retryButton:hover {
+    background: white;
+    color: black;
+    transform: scale(1.05);
+}
+
+/* =====================================
+   CHARACTER 8: SCAMBOT
+===================================== */
+
+#scambotImage {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    display: none;
+
+    z-index: 24;
+
+    pointer-events: none;
+    user-select: none;
+
+    /*
+    Crop Scambot from the screenshot.
+    */
+
+    clip-path: polygon(
+        7% 37%,
+        13% 37%,
+        13.5% 45%,
+        16% 47%,
+        19% 57%,
+        17% 61%,
+        14% 57%,
+        14% 72%,
+        11% 75%,
+        9% 75%,
+        6% 72%,
+        5% 59%,
+        1% 62%,
+        0% 57%,
+        3% 48%,
+        7% 46%
+    );
+}
+
+/* =====================================
+   PAY BUTTON
+===================================== */
+
+#scambotPayButton {
+    position: absolute;
+
+    left: 16%;
+    top: 61.5%;
+
+    padding: 0.4% 1.2%;
+
+    background: rgba(0, 0, 0, 0.8);
+
+    border: 3px solid #00ff00;
+
+    color: #00ff00;
+
+    font-family: "Courier New", monospace;
+    font-size: clamp(10px, 1.5vw, 25px);
+    font-weight: bold;
+
+    cursor: pointer;
+
+    display: none;
+
+    z-index: 27;
+
+    transform: rotate(-4deg);
+}
+
+#scambotPayButton:hover {
+    background: #00ff00;
+    color: black;
+}
+
+/* =====================================
+   TIX COUNTER
+===================================== */
+
+#tixCounter {
+    position: absolute;
+
+    left: 3.5%;
+    top: 34%;
+
+    color: white;
+
+    font-family: "Courier New", monospace;
+    font-size: clamp(12px, 2vw, 32px);
+    font-weight: bold;
+
+    text-shadow: 2px 2px 4px black;
+
+    z-index: 29;
+
+    pointer-events: none;
+
+    display: none;
+}
+
+/* =====================================
+   COLLECTIBLE TICKET
+===================================== */
+
+#cameraTicket {
+    position: absolute;
+
+    left: 45%;
+    top: 50%;
+
+    width: 5%;
+    height: 5%;
+
+    background: #db2929;
+
+    border: 2px dashed #450000;
+    border-radius: 4px;
+
+    color: black;
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Courier New", monospace;
+    font-size: clamp(8px, 1vw, 18px);
+    font-weight: bold;
+
+    cursor: pointer;
+
+    z-index: 28;
+
+    transform: rotate(-20deg);
+
+    box-shadow: 0 0 12px #ff000066;
+
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#cameraTicket:hover {
+    background: #ff5555;
+}
+
+/* =====================================
+   SCAMBOT DEATH SCREEN
+===================================== */
+
+#scambotDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #080000;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#scambotDeathScreen h1 {
+    color: red;
+
+    font-size: clamp(40px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#scambotDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(25px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#scambotDeathScreen p {
+    color: #888;
+    font-size: 24px;
+}
+
+/* =====================================
+   CHARACTER 9: DESPACITO
+===================================== */
+
+#despacitoImage {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    display: none;
+
+    /*
+    Above camera background,
+    below the laser overlay.
+    */
+
+    z-index: 3;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+/* =====================================
+   CAM 7 CROP
+===================================== */
+
+#despacitoImage.cam7 {
+    clip-path: polygon(
+        39% 26%,
+        42% 22%,
+        49% 21%,
+        54% 24%,
+        56% 30%,
+        56% 45%,
+        61% 52%,
+        65% 67%,
+        63% 78%,
+        58% 72%,
+        54% 65%,
+        51% 77%,
+        46% 88%,
+        39% 88%,
+        35% 79%,
+        38% 65%,
+        42% 53%,
+        40% 43%
+    );
+}
+
+/* =====================================
+   CAM 8 CROP
+===================================== */
+
+#despacitoImage.cam8 {
+    clip-path: polygon(
+        44% 28%,
+        47% 27%,
+        51% 27%,
+        54% 29%,
+        56% 35%,
+        56% 42%,
+        54% 45%,
+        57% 50%,
+        57% 58%,
+        53% 60%,
+        47% 60%,
+        42% 57%,
+        41% 49%,
+        44% 44%,
+        43% 37%
+    );
+}
+
+/* =====================================
+   DESPACITO DEATH SCREEN
+===================================== */
+
+#despacitoDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #080000;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#despacitoDeathScreen h1 {
+    color: red;
+
+    font-size: clamp(40px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#despacitoDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(25px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#despacitoDeathScreen p {
+    color: #888;
+    font-size: 24px;
+}
+
+/* FIX DESPACITO VISIBILITY BEHIND LASERS */
+
+#laserOverlay {
+    z-index: 4;
+
+    /* Blend bright lasers over the character */
+    mix-blend-mode: screen;
+}
+
+#despacitoImage {
+    z-index: 3;
+}
+
+/* =====================================
+   CHARACTER 10: BUILDERMAN
+===================================== */
+
+#buildermanImage {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    display: none;
+
+    /*
+    Above camera background,
+    below the laser beams.
+    */
+
+    z-index: 3;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+/* =====================================
+   CAM 4 CROP
+===================================== */
+
+#buildermanImage.cam4 {
+    clip-path: polygon(
+        40% 32%,
+        42% 32%,
+        44% 34%,
+        45% 41%,
+        48% 44%,
+        49% 53%,
+        47% 56%,
+        47% 64%,
+        44% 65%,
+        42% 62%,
+        40% 65%,
+        38% 63%,
+        38% 53%,
+        37% 49%,
+        39% 43%
+    );
+}
+
+/* =====================================
+   CAM 5 CROP
+===================================== */
+
+#buildermanImage.cam5 {
+    clip-path: polygon(
+        63% 21%,
+        66% 21%,
+        67% 24%,
+        67% 30%,
+        69% 33%,
+        69% 39%,
+        67% 42%,
+        64% 43%,
+        62% 41%,
+        61% 34%,
+        62% 29%
+    );
+}
+
+/* =====================================
+   OFFICE WINDOW CROP
+===================================== */
+
+#buildermanImage.window {
+    clip-path: polygon(
+        54% 43%,
+        57% 42%,
+        59% 44%,
+        60% 49%,
+        59% 55%,
+        55% 55%,
+        54% 51%
+    );
+}
+
+/* =====================================
+   LASER VISIBILITY FIX
+===================================== */
+
+/*
+Keep characters visible underneath
+the existing laser overlay.
+*/
+
+#laserOverlay {
+    z-index: 4;
+    mix-blend-mode: screen;
+}
+
+#buildermanImage {
+    z-index: 3;
+}
+
+/* =====================================
+   BUILDERMAN DEATH SCREEN
+===================================== */
+
+#buildermanDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #080000;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#buildermanDeathScreen h1 {
+    color: red;
+
+    font-size: clamp(40px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#buildermanDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(25px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#buildermanDeathScreen p {
+    color: #888;
+    font-size: 24px;
+}
+
+/* =====================================
+   CHARACTER 11: PHANTOM YOU
+===================================== */
+
+/* Main overlay */
+
+#phantomYouOverlay {
+    position: absolute;
+    inset: 0;
+
+    display: none;
+
+    /*
+    Change 0.4 to adjust transparency.
+    */
+
+    opacity: 0;
+
+    z-index: 50;
+
+    pointer-events: none;
+    user-select: none;
+
+    transition: opacity 0.5s linear;
+}
+
+/* Visible state */
+
+#phantomYouOverlay.visible {
+    opacity: 0.4;
+}
+
+/* Giant moving image */
+
+#phantomYouImage {
+    position: absolute;
+
+    left: -5%;
+    top: -10%;
+
+    width: 110%;
+    height: 120%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
+
+    animation: phantomYouMovement 0.2s linear infinite alternate;
+}
+
+/* =====================================
+   LEFT-RIGHT MOVEMENT
+===================================== */
+
+@keyframes phantomYouMovement {
+    0% {
+        transform: translateX(-45%);
+    }
+
+    100% {
+        transform: translateX(45%);
+    }
+}
+
+/* =====================================
+   PHANTOM YOU DEATH SCREEN
+===================================== */
+
+#phantomYouDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #080000;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#phantomYouDeathScreen h1 {
+    color: red;
+
+    font-size: clamp(35px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#phantomYouDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(23px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#phantomYouDeathScreen p {
+    color: #888;
+    font-size: 24px;
+}
+
+#game {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* MOBILE TOUCH CONTROLS */
+
+#game {
+    touch-action: none;
+}
+
+#cameraTicket {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Larger Felipe hitboxes */
+
+#felipeImage {
+    pointer-events: auto;
+}
+
+/* IMPROVED CHARACTER CLICK DETECTION */
+
+#zombieImage,
+#shedletskyImage,
+#laughBalloon {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* =====================================
+   CHARACTER 12: ACORN HAIR
+===================================== */
+
+#acornContainer {
+    position: absolute;
+    inset: 0;
+
+    z-index: 60;
+
+    pointer-events: none;
+}
+
+/* Individual Acorn Hair */
+
+.acornHair {
+    position: absolute;
+
+    width: 25%;
+    aspect-ratio: 1;
+
+    cursor: pointer;
+
+    pointer-events: auto;
+    user-select: none;
+
+    transition: opacity 0.15s ease;
+}
+
+/* Spinning image */
+
+.acornHair img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
+
+    animation: acornSpin 0.3s linear infinite;
+}
+
+/* Rotation */
+
+@keyframes acornSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================
+   ACORN HAIR DEATH SCREEN
+===================================== */
+
+#acornDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #080000;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#acornDeathScreen h1 {
+    color: red;
+
+    font-size: clamp(35px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#acornDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(23px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#acornDeathScreen p {
+    color: #888;
+    font-size: 24px;
+}
+
+/* =====================================
+   CHARACTER 13: GOLDEN ROBLOX
+===================================== */
+
+#goldenRobloxImage {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    display: none;
+
+    z-index: 19;
+
+    pointer-events: none;
+    user-select: none;
+
+    /* Approximate character crop */
+
+    clip-path: polygon(
+    29% 46%,
+    30% 45%,
+    32% 45%,
+    33.5% 47%,
+    34% 51%,
+    34% 56%,
+    35% 62%,
+    34% 69%,
+    32% 70%,
+    30% 69%,
+    28% 64%,
+    28% 56%,
+    29% 52%
+);
+}
+
+/* =====================================
+   GOLDEN ROBLOX DEATH SCREEN
+===================================== */
+
+#goldenRobloxDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #080000;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#goldenRobloxDeathScreen h1 {
+    color: red;
+
+    font-size: clamp(35px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#goldenRobloxDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(23px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#goldenRobloxDeathScreen p {
+    color: #888;
+    font-size: 24px;
+}
+
+/* =====================================
+   CHARACTER 14: CHILL DINO
+===================================== */
+
+#chillDinoImage {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    display: none;
+
+    z-index: 18;
+
+    pointer-events: none;
+    user-select: none;
+
+    /*
+    Approximate crop around the
+    middle office window.
+    */
+
+    clip-path: polygon(
+    52% 37%,
+    54% 36%,
+    55.5% 37%,
+    56% 40%,
+    56% 43%,
+    55% 46%,
+    54% 47%,
+    53% 45%,
+    52% 43%,
+    51.5% 40%
+);
+}
+
+/* =====================================
+   CHILL DINO DEATH SCREEN
+===================================== */
+
+#chillDinoDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #080000;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#chillDinoDeathScreen h1 {
+    color: red;
+
+    font-size: clamp(35px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#chillDinoDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(23px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#chillDinoDeathScreen p {
+    color: #888;
+    font-size: 24px;
+}
+
+/* =====================================
+   CHARACTER 15: JOHN DOE
+===================================== */
+
+#johnDoeImage {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    display: none;
+
+    z-index: 19;
+
+    pointer-events: none;
+    user-select: none;
+
+    /*
+    Cropped around John Doe's
+    glowing red eyes and body.
+    */
+
+    clip-path: polygon(
+        55% 46%,
+        56% 45%,
+        58% 45%,
+        59% 47%,
+        60% 50%,
+        62% 51%,
+        63% 56%,
+        61% 59%,
+        60% 64%,
+        56% 64%,
+        53% 61%,
+        52% 56%,
+        54% 52%
+    );
+}
+
+/* =====================================
+   JOHN DOE DEATH SCREEN
+===================================== */
+
+#johnDoeDeathScreen {
+    position: fixed;
+    inset: 0;
+
+    background: #080000;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 300;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+#johnDoeDeathScreen h1 {
+    color: red;
+
+    font-size: clamp(35px, 7vw, 100px);
+
+    text-shadow: 0 0 25px darkred;
+
+    margin-bottom: 15px;
+}
+
+#johnDoeDeathScreen h2 {
+    color: white;
+
+    font-size: clamp(23px, 4vw, 60px);
+
+    margin-bottom: 30px;
+}
+
+#johnDoeDeathScreen p {
+    color: #888;
+    font-size: 24px;
+}
